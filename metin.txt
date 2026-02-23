@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Study XP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>📚 Study XP</h1>
+
+<div class="card">
+  <h2>⭐ XP: <span id="xp">0</span></h2>
+</div>
+
+<div class="card">
+  <h3>Çalışma</h3>
+  <button onclick="addXP(140)">1 Saat Test</button>
+  <button onclick="addXP(200)">1.5 Saat Test</button>
+  <button onclick="addXP(100)">40 dk Test</button>
+  <button onclick="addXP(80)">1 Saat Video</button>
+  <button onclick="addXP(140)">1.5 Saat Video</button>
+</div>
+
+<div class="card">
+  <h3>Mola</h3>
+  <button onclick="takeBreak(10)">10 dk Mola</button>
+  <button onclick="takeBreak(30)">30 dk Mola</button>
+  <p>Ücretsiz 10dk: <span id="free10">2</span></p>
+  <p>Ücretsiz 30dk: <span id="free30">2</span></p>
+</div>
+
+<div class="card">
+  <h3>🚬 Sigara</h3>
+  <button onclick="addXP(-20)">-20 XP</button>
+</div>
+
+<div class="card">
+  <h3>📘 Bugünün Programı</h3>
+  <textarea id="noteArea" rows="6"
+  placeholder="[ ] Matematik
+[ ] Fizik
+Not..."></textarea>
+  <div id="parsedTasks"></div>
+</div>
+
+<div class="card">
+  <h3>⏱️ Kronometre</h3>
+  <div id="timeDisplay">00:00:00</div>
+  <button onclick="startStopwatch()">▶️</button>
+  <button onclick="pauseStopwatch()">⏸️</button>
+  <button onclick="resetStopwatch()">🔁</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

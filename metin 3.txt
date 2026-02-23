@@ -1,0 +1,81 @@
+let xp = Number(localStorage.getItem("xp")) || 0;
+let free10 = Number(localStorage.getItem("free10")) || 2;
+let free30 = Number(localStorage.getItem("free30")) || 2;
+
+function updateUI(){
+  xpEl().innerText=xp;
+  free10El().innerText=free10;
+  free30El().innerText=free30;
+}
+
+function xpEl(){return document.getElementById("xp")}
+function free10El(){return document.getElementById("free10")}
+function free30El(){return document.getElementById("free30")}
+
+function addXP(a){
+  xp=Math.max(0,xp+a);
+  localStorage.setItem("xp",xp);
+  updateUI();
+}
+
+function takeBreak(m){
+  if(m===10){
+    free10>0?free10--:addXP(-40);
+    localStorage.setItem("free10",free10);
+  }
+  if(m===30){
+    free30>0?free30--:addXP(-80);
+    localStorage.setItem("free30",free30);
+  }
+  updateUI();
+}
+
+// NOT
+const note=document.getElementById("noteArea");
+note.value=localStorage.getItem("note")||"";
+note.oninput=()=>{localStorage.setItem("note",note.value);render();};
+
+function render(){
+  const box=document.getElementById("parsedTasks");
+  box.innerHTML="";
+  note.value.split("\n").forEach((l,i)=>{
+    if(l.startsWith("[ ]")||l.startsWith("[x]")){
+      const d=l.startsWith("[x]");
+      const div=document.createElement("div");
+      div.className="taskLine"+(d?" done":"");
+      div.innerText=(d?"☑ ":"☐ ")+l.slice(3);
+      div.onclick=()=>toggle(i);
+      box.appendChild(div);
+    }
+  });
+}
+
+function toggle(i){
+  let lines=note.value.split("\n");
+  lines[i]=lines[i].startsWith("[ ]")
+    ?lines[i].replace("[ ]","[x]")
+    :lines[i].replace("[x]","[ ]");
+  note.value=lines.join("\n");
+  localStorage.setItem("note",note.value);
+  render();
+}
+
+// KRONOMETRE
+let s=Number(localStorage.getItem("sw"))||0;
+let t=null;
+
+function fmt(x){
+  return String(Math.floor(x/3600)).padStart(2,"0")+":"+
+         String(Math.floor(x%3600/60)).padStart(2,"0")+":"+
+         String(x%60).padStart(2,"0");
+}
+function upd(){document.getElementById("timeDisplay").innerText=fmt(s)}
+
+function startStopwatch(){
+  if(t)return;
+  t=setInterval(()=>{s++;localStorage.setItem("sw",s);upd()},1000);
+}
+function pauseStopwatch(){clearInterval(t);t=null}
+function resetStopwatch(){pauseStopwatch();s=0;localStorage.setItem("sw",0);upd()}
+
+updateUI();render();upd();
